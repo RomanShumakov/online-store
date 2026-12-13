@@ -1,8 +1,8 @@
-<!DOCTYPE html>
-<html lang="ru">
-  <head><meta charset="UTF-8"><title>{{ post.title }}</title>
-</head>
-<body>
+{% extends 'blog/base.html' %}
+
+{% block title %} {{ post.title }} {% endblock %}
+
+{% block content %}
   <h1>{{ post.title }}</h1>
   {% if post.preview %}
   <img src="{{ post.preview.url }}" alt="{{ post.title }}" style="max-width: 300px;">
@@ -13,5 +13,4 @@
   <a href="{% url 'blog:post_update' post.pk %}">Редактировать</a> |
   <a href="{% url 'blog:post_delete' post.pk %}">Удалить</a> |
   <a href="{% url 'blog:post_list' %}">Назад к списку</a>
-</body>
-</html>
+{% endblock %}
