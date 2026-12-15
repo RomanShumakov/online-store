@@ -24,6 +24,8 @@
             </ul>
           <div class="d-flex gap-2">
             <a href="/catalog/" class="btn btn-outline-secondary">Назад в каталог</a>
+            <a href="{% url 'catalog:product_update' product.pk %}" class="btn btn-warning">Редактировать</a>
+            <a href="{% url 'catalog:product_delete' product.pk %}" class="btn btn-danger">Удалить</a>
             <button type="button" class="btn btn-primary">Купить</button>
           </div>
         </div>

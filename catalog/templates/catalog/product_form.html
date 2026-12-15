@@ -1,0 +1,29 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}
+ {% if object %}Редактирование товара{% else %}Новый товар{% endif %} — Skystore
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title mb-4">
+          {% if object %}Редактировать «{{ object.name }}»{% else %}Добавить продукт{% endif %}
+          </h3>
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              {{ form.as_p }}
+              <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a href="{% url 'catalog:home' %}" class="btn btn-outline-secondary">Отмена</a>
+              </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
